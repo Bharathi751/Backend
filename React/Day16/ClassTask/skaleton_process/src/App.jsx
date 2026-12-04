@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+ import { useEffect, useState } from "react";
 
 
-
-const App = () => {
+ const App = () => {
 
     const [showData,setShowData] = useState([])
 
@@ -16,7 +15,7 @@ const App = () => {
 
     try {
 
-      const res = await fetch("https://dummyjson.com/products?limit=10")
+      const res = await fetch("https://dummyjson.com/products?limit=20")
 
       const parseData = await res.json()
 
@@ -26,7 +25,7 @@ const App = () => {
 
       console.log(showData);
       
-      
+
     } catch (error) {
 
       console.log('Error',error);
@@ -145,6 +144,7 @@ const App = () => {
       </div>
     </>
   );
-};
 
-export default App;
+ };
+
+ export default App;
