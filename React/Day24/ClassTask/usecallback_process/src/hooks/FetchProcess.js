@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Empty from "../component/Empty";
 
 const FetchProcess = (url) => {
+     const navigate = useNavigate()
 
     const [saveData,setSaveData] =useState([])
 
@@ -11,6 +14,8 @@ const FetchProcess = (url) => {
     const [short,setShort] = useState([])
 
     const [cat,setCat] = useState("")
+
+    const [cart,setCart] = useState([])
 
     const getdats = async()=>{
         try {
@@ -39,8 +44,6 @@ const FetchProcess = (url) => {
     if (search) {
     copy = copy.filter((e)=>e.title.toLowerCase().includes(search.toLowerCase()))
 
-    copy =copy.filter
-
     }
    
     const handleSelect = (e)=>{
@@ -51,23 +54,48 @@ const FetchProcess = (url) => {
         copy = copy.sort((a,b)=>a.price-b.price)
     }
     if(short==="low"){
-        copy = copy.save
+        copy = copy.sort((a,b)=>b.price-a.price)
     }
 
+    const cateo = copy.map((e,i)=>e.category)
+
+    // console.log(cateo)
+
+    const removeDuplicate = [...new Set(cateo)]
+
+    // console.log(removeDuplicate);
     
-    const handlCat = ()=>{
+    
+    const handlCat = (e)=>{
+
+        setCat(e.target.value)
+    }
+
+    if(cat){
+        copy =copy.filter((e,i)=>e.category===cat)
 
     }
 
     const handleprice= ()=>{
 
+        navigate("/card")
+
+
 
     }
+    const addCart = (product) => {
+        
+        
+        setCart((p)=>[...p,product])
+    }
+    console.log("This is cart",cart);
+    
+    
     
 
    
 
-  return {saveData, handleSearch, handleSelect, handlCat, handleprice, copy}
+  return {saveData, handleSearch, handleSelect, handlCat, handleprice, addCart, cart, copy}
 
 }
 

@@ -3,7 +3,7 @@ import FetchProcess from "../hooks/FetchProcess";
 const Products = () => {
 
 
-    const { copy, handleSearch, handleSelect, handlCat, handleprice} = FetchProcess("https://dummyjson.com/products")
+    const { copy, handleSearch, handleSelect, handlCat, handleprice, addCart, cart } = FetchProcess("https://dummyjson.com/products")
 
   return (
     <>
@@ -22,7 +22,7 @@ const Products = () => {
         </div>
 
         <div className="text-2xl p-1">
-            <button className="border p-2 w-30 bg-blue-600 text-white rounded-full" onClick={()=>handleprice(10)}>Above 10</button>
+            <button className="border p-2 w-30 bg-blue-600 text-white rounded-full" onClick={()=>handleprice(10)}>Go to Cart</button>
         </div>
 
         <div>
@@ -41,7 +41,7 @@ const Products = () => {
                 <h1 className="bg-red-200 p-1 rounded ">{e.title}</h1>
                 <p>{e.price}</p>
                 <button className="bg-red-700 p-1 rounded ">Buy Now</button>
-                <button className="bg-green-400 p-1 rounded ">Add Cart</button>
+                <button onClick={()=>addCart(e)}  className="bg-green-400 p-1 rounded " >Add Cart</button>
             </div>
 
 
