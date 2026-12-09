@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Empty from "../component/Empty";
 
-const FetchProcess = (url) => {
+const FetchProcess = () => {
      const navigate = useNavigate()
 
     const [saveData,setSaveData] =useState([])
@@ -17,14 +16,18 @@ const FetchProcess = (url) => {
 
     const [cart,setCart] = useState([])
 
+    const name = "tamil"
+    
+
+    const arr = [1,2,3,4]
+
     const getdats = async()=>{
         try {
 
-            const res = await (await fetch(url)).json()
+            const res = await (await fetch("https://dummyjson.com/products")).json()
             const key = Object.keys(res).find((e)=>Array.isArray(res[e]))
-             console.log(key)
             setSaveData(res[key])
-            console.log(saveData)
+          
         } catch (error) {
             console.log(error);
         }
@@ -88,6 +91,8 @@ const FetchProcess = (url) => {
         
         setCart((p)=>[...p,product])
     }
+
+    
     console.log("This is cart",cart);
     
     
@@ -95,7 +100,7 @@ const FetchProcess = (url) => {
 
    
 
-  return {saveData, handleSearch, handleSelect, handlCat, handleprice, addCart, cart, copy}
+  return {saveData, handleSearch, handleSelect, handlCat, handleprice, addCart, cart, copy ,name, arr }
 
 }
 

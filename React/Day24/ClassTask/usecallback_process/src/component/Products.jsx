@@ -3,7 +3,10 @@ import FetchProcess from "../hooks/FetchProcess";
 const Products = () => {
 
 
-    const { copy, handleSearch, handleSelect, handlCat, handleprice, addCart, cart } = FetchProcess("https://dummyjson.com/products")
+    const { copy, handleSearch, handleSelect, handlCat, handleprice, addCart, cart } = FetchProcess()
+
+    console.log(cart);
+    
 
   return (
     <>
