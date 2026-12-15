@@ -1,0 +1,1 @@
+OS:Details win32,x64,LAPTOP-QN2CSR5N
