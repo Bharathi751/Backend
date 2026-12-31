@@ -116,3 +116,28 @@ export const login = async(req,res)=>{
     }
 
 }
+
+export const dashboard = (req, res) => {
+
+  res.status(200).json({
+    message: "Welcome to Dashboard",
+
+    user: {
+      id: req.user._id,
+      name: req.user.name,
+      email: req.user.email,
+      createdAt: req.user.createdAt,
+      updatedAt: req.user.updatedAt
+    }
+  });
+};
+
+
+export const logout = (req, res) => {
+
+  res.clearCookie("token", cookieOptions());
+
+  res.status(200).json({
+    message: "Logout successful"
+  });
+};
